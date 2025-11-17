@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arrays em PHP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pastel: {
+                blue: "#E6F3FF",
+                purple: "#F0E6FF",
+                pink: "#FFE6F3",
+                green: "#E6FFE6",
+                yellow: "#FFF9E6",
+                orange: "#FFE6D9",
+                gray: "#F8F9FA",
+              },
+              accent: {
+                blue: "#4A90E2",
+                purple: "#8B5CF6",
+                pink: "#EC4899",
+                green: "#10B981",
+                orange: "#F59E0B",
+              },
+            },
+            fontFamily: {
+              inter: ["Inter", "system-ui", "sans-serif"],
+              mono: ["JetBrains Mono", "Consolas", "monospace"],
+            },
+          },
+        },
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="font-inter bg-gradient-to-br from-pastel-blue via-pastel-purple to-pastel-pink min-h-full"
+  >
+    <!-- Header -->
+    <header
+      class="bg-white/80 backdrop-blur-sm border-b border-gray-200/50 sticky top-0 z-50"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 id="courseTitle" class="text-2xl font-semibold text-gray-800">
+              Programação Web - PHP
+            </h1>
+            <p id="teacherInfo" class="text-sm text-gray-600 mt-1">
+              Prof. Lenoln Muniz | 2° Ano - Técnico em Informática
+            </p>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="bg-accent-blue/10 px-4 py-2 rounded-full">
+              <span class="text-accent-blue font-medium text-sm"
+                >Arrays em PHP</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- Progress Bar -->
+    <div class="bg-white/50 h-1">
+      <div
+        id="progressBar"
+        class="progress-bar bg-gradient-to-r from-accent-blue to-accent-purple h-full rounded-full"
+        style="width: 6.67%"
+      ></div>
+    </div>
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-6 py-8">
+      <!-- Slide 1: Introdução -->
+      <div class="slide active" id="slide-0">
+        <div
+          class="bg-white/70 backdrop-blur-sm rounded-3xl p-12 shadow-xl border border-white/50"
+        >
+          <div class="text-center">
+            <div
+              class="w-24 h-24 bg-gradient-to-br from-accent-blue to-accent-purple rounded-2xl mx-auto mb-8 flex items-center justify-center"
+            >
+              <span class="text-4xl">🐘</span>
+            </div>
+            <h1
+              class="text-5xl font-bold bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent mb-6"
+            >
+              Arrays em PHP
+            </h1>
+            <p
+              class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed"
+            >
+              Domine as estruturas de dados fundamentais para desenvolvimento
+              web moderno
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+              <div class="bg-pastel-green/50 p-6 rounded-2xl">
+                <div class="text-2xl mb-3">📊</div>
+                <h3 class="font-semibold text-gray-800 mb-2">Indexados</h3>
+                <p class="text-sm text-gray-600">
+                  Estruturas sequenciais numeradas
+                </p>
+              </div>
+              <div class="bg-pastel-yellow/50 p-6 rounded-2xl">
+                <div class="text-2xl mb-3">🏷️</div>
+                <h3 class="font-semibold text-gray-800 mb-2">Associativos</h3>
+                <p class="text-sm text-gray-600">
+                  Chaves nomeadas personalizadas
+                </p>
+              </div>
+              <div class="bg-pastel-pink/50 p-6 rounded-2xl">
+                <div class="text-2xl mb-3">🎯</div>
+                <h3 class="font-semibold text-gray-800 mb-2">
+                  Multidimensionais
+                </h3>
+                <p class="text-sm text-gray-600">Arrays dentro de arrays</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2: Arrays Indexados -->
+      <div class="slide hidden" id="slide-1">
+        <div
+          class="bg-white/70 backdrop-blur-sm rounded-3xl p-10 shadow-xl border border-white/50"
+        >
+          <div class="flex items-center mb-8">
+            <div
+              class="w-12 h-12 bg-accent-blue/20 rounded-xl flex items-center justify-center mr-4"
+            >
+              <span class="text-xl">🔢</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800">Arrays Indexados</h2>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <div class="bg-pastel-blue/30 p-6 rounded-2xl mb-6">
+                <h3 class="font-semibold text-gray-800 mb-4 flex items-center">
+                  <span class="w-2 h-2 bg-accent-blue rounded-full mr-3"></span>
+                  Características
+                </h3>
+                <ul class="space-y-3 text-gray-700">
+                  <li class="flex items-start">
+                    <span class="text-accent-blue mr-3 mt-1">▶</span> Índices
+                    numéricos automáticos (0, 1, 2...)
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-accent-blue mr-3 mt-1">▶</span> Acesso
+                    sequencial e direto
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-accent-blue mr-3 mt-1">▶</span> Ideal para
+                    listas ordenadas
+                  </li>
+                </ul>
+              </div>
+              <div class="bg-pastel-green/30 p-6 rounded-2xl">
+                <h3 class="font-semibold text-gray-800 mb-4">
+                  💡 Exemplo Prático
+                </h3>
+                <p class="text-gray-600 text-sm">
+                  Lista de frutas em uma loja:
+                </p>
+              </div>
+            </div>
+            <div>
+              <div
+                class="code-highlight rounded-2xl p-6 text-white font-mono text-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-gray-300">PHP</span>
+                  <div class="flex space-x-2">
+                    <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                  </div>
+                </div>
+                <pre
+                  class="text-sm leading-relaxed"
+                ><span class="text-gray-400">// Criando array indexado</span>
+<span class="text-orange-300">$frutas</span> = <span class="text-purple-300">array</span>(<span class="text-green-300">"maçã"</span>, <span class="text-green-300">"banana"</span>, <span class="text-green-300">"laranja"</span>);
+
+<span class="text-gray-400">// Sintaxe moderna (PHP 5.4+)</span>
+<span class="text-orange-300">$cores</span> = [<span class="text-green-300">"azul"</span>, <span class="text-green-300">"verde"</span>, <span class="text-green-300">"vermelho"</span>];
+
+<span class="text-gray-400">// Acessando elementos</span>
+<span class="text-purple-300">echo</span> <span class="text-orange-300">$frutas</span>[<span class="text-blue-300">0</span>]; <span class="text-gray-400">// "maçã"</span>
+<span class="text-purple-300">echo</span> <span class="text-orange-300">$cores</span>[<span class="text-blue-300">2</span>];  <span class="text-gray-400">// "vermelho"</span></pre>
+              </div>
+              <div
+                class="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-xl"
+              >
+                <p class="text-yellow-800 text-sm font-medium">
+                  ⚡ Lembre-se: Os índices sempre começam em 0!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3: Arrays Associativos -->
+      <div class="slide hidden" id="slide-2">
+        <div
+          class="bg-white/70 backdrop-blur-sm rounded-3xl p-10 shadow-xl border border-white/50"
+        >
+          <div class="flex items-center mb-8">
+            <div
+              class="w-12 h-12 bg-accent-purple/20 rounded-xl flex items-center justify-center mr-4"
+            >
+              <span class="text-xl">🏷️</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800">
+              Arrays Associativos
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <div class="bg-pastel-purple/30 p-6 rounded-2xl mb-6">
+                <h3 class="font-semibold text-gray-800 mb-4 flex items-center">
+                  <span
+                    class="w-2 h-2 bg-accent-purple rounded-full mr-3"
+                  ></span>
+                  Vantagens
+                </h3>
+                <ul class="space-y-3 text-gray-700">
+                  <li class="flex items-start">
+                    <span class="text-accent-purple mr-3 mt-1">▶</span> Chaves
+                    descritivas e significativas
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-accent-purple mr-3 mt-1">▶</span> Código
+                    mais legível e intuitivo
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-accent-purple mr-3 mt-1">▶</span> Perfeito
+                    para dados estruturados
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="bg-gradient-to-br from-pastel-pink/40 to-pastel-yellow/40 p-6 rounded-2xl"
+              >
+                <h3 class="font-semibold text-gray-800 mb-2">🎯 Caso de Uso</h3>
+                <p class="text-gray-600 text-sm">
+                  Dados de um aluno no sistema acadêmico
+                </p>
+              </div>
+            </div>
+            <div>
+              <div
+                class="code-highlight rounded-2xl p-6 text-white font-mono text-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-gray-300">PHP</span>
+                  <div class="flex space-x-2">
+                    <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                  </div>
+                </div>
+                <pre
+                  class="text-sm leading-relaxed"
+                ><span class="text-gray-400">// Array associativo - dados do aluno</span>
+<span class="text-orange-300">$aluno</span> = [
+    <span class="text-green-300">"nome"</span> =&gt; <span class="text-green-300">"João Silva"</span>,
+    <span class="text-green-300">"idade"</span> =&gt; <span class="text-blue-300">17</span>,
+    <span class="text-green-300">"curso"</span> =&gt; <span class="text-green-300">"Técnico em Informática"</span>,
+    <span class="text-green-300">"nota_media"</span> =&gt; <span class="text-blue-300">8.5</span>
+];
+
+<span class="text-gray-400">// Acessando dados</span>
+<span class="text-purple-300">echo</span> <span class="text-orange-300">$aluno</span>[<span class="text-green-300">"nome"</span>];       <span class="text-gray-400">// "João Silva"</span>
+<span class="text-purple-300">echo</span> <span class="text-orange-300">$aluno</span>[<span class="text-green-300">"nota_media"</span>]; <span class="text-gray-400">// 8.5</span>
+
+<span class="text-gray-400">// Modificando dados</span>
+<span class="text-orange-300">$aluno</span>[<span class="text-green-300">"status"</span>] = <span class="text-green-300">"Aprovado"</span>;</pre>
+              </div>
+              <div class="mt-6 grid grid-cols-2 gap-4">
+                <div class="bg-green-50 p-4 rounded-xl border border-green-200">
+                  <div class="text-green-600 font-medium text-sm">
+                    ✓ Legível
+                  </div>
+                  <div class="text-green-700 text-xs mt-1">
+                    Fácil de entender
+                  </div>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                  <div class="text-blue-600 font-medium text-sm">
+                    ✓ Flexível
+                  </div>
+                  <div class="text-blue-700 text-xs mt-1">
+                    Adiciona campos facilmente
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 4: Arrays Multidimensionais -->
+      <div class="slide hidden" id="slide-3">
+        <div
+          class="bg-white/70 backdrop-blur-sm rounded-3xl p-10 shadow-xl border border-white/50"
+        >
+          <div class="flex items-center mb-8">
+            <div
+              class="w-12 h-12 bg-accent-pink/20 rounded-xl flex items-center justify-center mr-4"
+            >
+              <span class="text-xl">🎯</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800">
+              Arrays Multidimensionais
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <div class="bg-pastel-pink/30 p-6 rounded-2xl mb-6">
+                <h3 class="font-semibold text-gray-800 mb-4">🔍 Conceito</h3>
+                <p class="text-gray-700 mb-4">
+                  Arrays que contêm outros arrays como elementos, criando
+                  estruturas de dados complexas.
+                </p>
+                <div class="space-y-3">
+                  <div class="flex items-center">
+                    <div class="w-4 h-4 bg-accent-pink rounded mr-3"></div>
+                    <span class="text-sm text-gray-700">Tabelas de dados</span>
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-4 h-4 bg-accent-orange rounded mr-3"></div>
+                    <span class="text-sm text-gray-700"
+                      >Matrizes matemáticas</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-4 h-4 bg-accent-green rounded mr-3"></div>
+                    <span class="text-sm text-gray-700"
+                      >Estruturas hierárquicas</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bg-gradient-to-br from-pastel-orange/40 to-pastel-green/40 p-6 rounded-2xl"
+              >
+                <h3 class="font-semibold text-gray-800 mb-2">
+                  📊 Visualização
+                </h3>
+                <div class="grid grid-cols-3 gap-2 mt-4">
+                  <div class="bg-white/60 p-2 rounded text-center text-xs">
+                    Ana
+                  </div>
+                  <div class="bg-white/60 p-2 rounded text-center text-xs">
+                    8.5
+                  </div>
+                  <div class="bg-white/60 p-2 rounded text-center text-xs">
+                    PHP
+                  </div>
+                  <div class="bg-white/60 p-2 rounded text-center text-xs">
+                    Carlos
+                  </div>
+                  <div class="bg-white/60 p-2 rounded text-center text-xs">
+                    7.2
+                  </div>
+                  <div class="bg-white/60 p-2 rounded text-center text-xs">
+                    JS
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div
+                class="code-highlight rounded-2xl p-6 text-white font-mono text-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-gray-300">PHP</span>
+                  <div class="flex space-x-2">
+                    <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                  </div>
+                </div>
+                <pre
+                  class="text-sm leading-relaxed"
+                ><span class="text-gray-400">// Array multidimensional - turma</span>
+<span class="text-orange-300">$turma</span> = [
+    [
+        <span class="text-green-300">"nome"</span> =&gt; <span class="text-green-300">"Ana Silva"</span>,
+        <span class="text-green-300">"nota"</span> =&gt; <span class="text-blue-300">8.5</span>,
+        <span class="text-green-300">"disciplina"</span> =&gt; <span class="text-green-300">"PHP"</span>
+    ],
+    [
+        <span class="text-green-300">"nome"</span> =&gt; <span class="text-green-300">"Carlos Lima"</span>,
+        <span class="text-green-300">"nota"</span> =&gt; <span class="text-blue-300">7.2</span>,
+        <span class="text-green-300">"disciplina"</span> =&gt; <span class="text-green-300">"JavaScript"</span>
+    ]
+];
+
+<span class="text-gray-400">// Acessando dados aninhados</span>
+<span class="text-purple-300">echo</span> <span class="text-orange-300">$turma</span>[<span class="text-blue-300">0</span>][<span class="text-green-300">"nome"</span>]; <span class="text-gray-400">// "Ana Silva"</span>
+<span class="text-purple-300">echo</span> <span class="text-orange-300">$turma</span>[<span class="text-blue-300">1</span>][<span class="text-green-300">"nota"</span>]; <span class="text-gray-400">// 7.2</span></pre>
+              </div>
+              <div
+                class="mt-6 p-4 bg-indigo-50 border-l-4 border-indigo-400 rounded-r-xl"
+              >
+                <p class="text-indigo-800 text-sm">
+                  <span class="font-medium">💡 Dica:</span> Use
+                  [índice1][índice2] para acessar elementos aninhados
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 5: Manipulação Básica -->
+      <div class="slide hidden" id="slide-4">
+        <div
+          class="bg-white/70 backdrop-blur-sm rounded-3xl p-10 shadow-xl border border-white/50"
+        >
+          <div class="flex items-center mb-8">
+            <div
+              class="w-12 h-12 bg-accent-green/20 rounded-xl flex items-center justify-center mr-4"
+            >
+              <span class="text-xl">🛠️</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800">Manipulação Básica</h2>
+          </div>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+          >
+            <div
+              class="interactive-card bg-gradient-to-br from-pastel-blue/50 to-pastel-purple/50 p-6 rounded-2xl cursor-pointer"
+            >
+              <div class="text-2xl mb-3">➕</div>
+              <h3 class="font-semibold text-gray-800 mb-2">Adicionar</h3>
+              <p class="text-sm text-gray-600">Inserir novos elementos</p>
+            </div>
+            <div
+              class="interactive-card bg-gradient-to-br from-pastel-green/50 to-pastel-yellow/50 p-6 rounded-2xl cursor-pointer"
+            >
+              <div class="text-2xl mb-3">✏️</div>
+              <h3 class="font-semibold text-gray-800 mb-2">Atualizar</h3>
+              <p class="text-sm text-gray-600">Modificar valores existentes</p>
+            </div>
+            <div
+              class="interactive-card bg-gradient-to-br from-pastel-pink/50 to-pastel-orange/50 p-6 rounded-2xl cursor-pointer"
+            >
+              <div class="text-2xl mb-3">🔍</div>
+              <h3 class="font-semibold text-gray-800 mb-2">Acessar</h3>
+              <p class="text-sm text-gray-600">Ler dados do array</p>
+            </div>
+            <div
+              class="interactive-card bg-gradient-to-br from-pastel-orange/50 to-pastel-pink/50 p-6 rounded-2xl cursor-pointer"
+            >
+              <div class="text-2xl mb-3">🗑️</div>
+              <h3 class="font-semibold text-gray-800 mb-2">Remover</h3>
+              <p class="text-sm text-gray-600">Excluir elementos</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div
+              class="code-highlight rounded-2xl p-6 text-white font-mono text-sm"
+            >
+              <h3 class="text-lg font-semibold mb-4 text-gray-200">
+                Operações Básicas
+              </h3>
+              <pre
+                class="text-sm leading-relaxed"
+              ><span class="text-gray-400">// Criar array</span>
+<span class="text-orange-300">$lista</span> = [<span class="text-green-300">"item1"</span>, <span class="text-green-300">"item2"</span>];
+
+<span class="text-gray-400">// Adicionar elemento</span>
+<span class="text-orange-300">$lista</span>[] = <span class="text-green-300">"item3"</span>;
+<span class="text-purple-300">array_push</span>(<span class="text-orange-300">$lista</span>, <span class="text-green-300">"item4"</span>);
+
+<span class="text-gray-400">// Atualizar elemento</span>
+<span class="text-orange-300">$lista</span>[<span class="text-blue-300">0</span>] = <span class="text-green-300">"novo_item1"</span>;
+
+<span class="text-gray-400">// Remover elemento</span>
+<span class="text-purple-300">unset</span>(<span class="text-orange-300">$lista</span>[<span class="text-blue-300">1</span>]);</pre>
+            </div>
+            <div class="space-y-4">
+              <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+                <h4 class="font-semibold text-green-800 mb-2">
+                  ✅ Boas Práticas
+                </h4>
+                <ul class="text-sm text-green-700 space-y-1">
+                  <li>• Sempre verifique se o índice existe</li>
+                  <li>• Use isset() para validação</li>
+                  <li>• Prefira array_push() para adicionar</li>
+                </ul>
+              </div>
+              <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+                <h4 class="font-semibold text-yellow-800 mb-2">⚠️ Cuidados</h4>
+                <ul class="text-sm text-yellow-700 space-y-1">
+                  <li>• unset() não reordena índices</li>
+                  <li>• Índices podem ficar "vazios"</li>
+                  <li>• Use array_values() para reindexar</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 6: Funções Essenciais -->
+      <div class="slide hidden" id="slide-5">
+        <div
+          class="bg-white/70 backdrop-blur-sm rounded-3xl p-10 shadow-xl border border-white/50"
+        >
+          <div class="flex items-center mb-8">
+            <div
+              class="w-12 h-12 bg-accent-orange/20 rounded-xl flex items-center justify-center mr-4"
+            >
+              <span class="text-xl">🔧</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800">Funções Essenciais</h2>
+          </div>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8"
+          >
+            <div
+              class="bg-gradient-to-br from-pastel-blue/40 to-white/40 p-6 rounded-2xl border border-blue-200/50"
+            >
+              <div class="flex items-center mb-3">
+                <span class="text-accent-blue font-mono font-semibold"
+                  >count()</span
+                >
+              </div>
+              <p class="text-sm text-gray-600 mb-3">Conta elementos do array</p>
+              <div class="bg-white/60 p-3 rounded-lg font-mono text-xs">
+                count($array)
+              </div>
+            </div>
+            <div
+              class="bg-gradient-to-br from-pastel-green/40 to-white/40 p-6 rounded-2xl border border-green-200/50"
+            >
+              <div class="flex items-center mb-3">
+                <span class="text-accent-green font-mono font-semibold"
+                  >in_array()</span
+                >
+              </div>
+              <p class="text-sm text-gray-600 mb-3">Verifica se valor existe</p>
+              <div class="bg-white/60 p-3 rounded-lg font-mono text-xs">
+                in_array($valor, $array)
+              </div>
+            </div>
+            <div
+              class="bg-gradient-to-br from-pastel-purple/40 to-white/40 p-6 rounded-2xl border border-purple-200/50"
+            >
+              <div class="flex items-center mb-3">
+                <span class="text-accent-purple font-mono font-semibold"
+                  >array_keys()</span
+                >
+              </div>
+              <p class="text-sm text-gray-600 mb-3">Retorna todas as chaves</p>
+              <div class="bg-white/60 p-3 rounded-lg font-mono text-xs">
+                array_keys($array)
+              </div>
+            </div>
+            <div
+              class="bg-gradient-to-br from-pastel-pink/40 to-white/40 p-6 rounded-2xl border border-pink-200/50"
+            >
+              <div class="flex items-center mb-3">
+                <span class="text-accent-pink font-mono font-semibold"
+                  >sort()</span
+                >
+              </div>
+              <p class="text-sm text-gray-600 mb-3">Ordena array crescente</p>
+              <div class="bg-white/60 p-3 rounded-lg font-mono text-xs">
+                sort($array)
+              </div>
+            </div>
+            <div
+              class="bg-gradient-to-br from-pastel-yellow/40 to-white/40 p-6 rounded-2xl border border-yellow-200/50"
+            >
+              <div class="flex items-center mb-3">
+                <span class="text-accent-orange font-mono font-semibold"
+                  >array_merge()</span
+                >
+              </div>
+              <p class="text-sm text-gray-600 mb-3">Combina arrays</p>
+              <div class="bg-white/60 p-3 rounded-lg font-mono text-xs">
+                array_merge($arr1, $arr2)
+              </div>
+            </div>
+            <div
+              class="bg-gradient-to-br from-pastel-orange/40 to-white/40 p-6 rounded-2xl border border-orange-200/50"
+            >
+              <div class="flex items-center mb-3">
+                <span class="text-accent-orange font-mono font-semibold"
+                  >array_search()</span
+                >
+              </div>
+              <p class="text-sm text-gray-600 mb-3">
+                Busca valor, retorna chave
+              </p>
+              <div class="bg-white/60 p-3 rounded-lg font-mono text-xs">
+                array_search($valor, $array)
+              </div>
+            </div>
+          </div>
+          <div
+            class="code-highlight rounded-2xl p-6 text-white font-mono text-sm"
+          >
+            <h3 class="text-lg font-semibold mb-4 text-gray-200">
+              Exemplo Prático
+            </h3>
+            <pre
+              class="text-sm leading-relaxed"
+            ><span class="text-orange-300">$frutas</span> = [<span class="text-green-300">"maçã"</span>, <span class="text-green-300">"banana"</span>, <span class="text-green-300">"laranja"</span>, <span class="text-green-300">"uva"</span>];
+
+<span class="text-purple-300">echo</span> <span class="text-purple-300">count</span>(<span class="text-orange-300">$frutas</span>);                    <span class="text-gray-400">// 4</span>
+<span class="text-purple-300">echo</span> <span class="text-purple-300">in_array</span>(<span class="text-green-300">"banana"</span>, <span class="text-orange-300">$frutas</span>);      <span class="text-gray-400">// true</span>
+<span class="text-orange-300">$chaves</span> = <span class="text-purple-300">array_keys</span>(<span class="text-orange-300">$frutas</span>);         <span class="text-gray-400">// [0, 1, 2, 3]</span>
+<span class="text-orange-300">$posicao</span> = <span class="text-purple-300">array_search</span>(<span class="text-green-300">"laranja"</span>, <span class="text-orange-300">$frutas</span>); <span class="text-gray-400">// 2</span></pre>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 7: Iteração -->
+      <div class="slide hidden" id="slide-6">
+        <div
+          class="bg-white/70 backdrop-blur-sm rounded-3xl p-10 shadow-xl border border-white/50"
+        >
+          <div class="flex items-center mb-8">
+            <div
+              class="w-12 h-12 bg-accent-blue/20 rounded-xl flex items-center justify-center mr-4"
+            >
+              <span class="text-xl">🔄</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800">Percorrendo Arrays</h2>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <div class="bg-pastel-blue/30 p-6 rounded-2xl mb-6">
+                <h3 class="font-semibold text-gray-800 mb-4">
+                  🎯 Métodos de Iteração
+                </h3>
+                <div class="space-y-4">
+                  <div class="flex items-center p-3 bg-white/60 rounded-lg">
+                    <div
+                      class="w-8 h-8 bg-accent-blue/20 rounded-lg flex items-center justify-center mr-3"
+                    >
+                      <span class="text-sm font-bold text-accent-blue">1</span>
+                    </div>
+                    <div>
+                      <div class="font-medium text-gray-800">foreach</div>
+                      <div class="text-sm text-gray-600">
+                        Mais usado e flexível
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center p-3 bg-white/60 rounded-lg">
+                    <div
+                      class="w-8 h-8 bg-accent-green/20 rounded-lg flex items-center justify-center mr-3"
+                    >
+                      <span class="text-sm font-bold text-accent-green">2</span>
+                    </div>
+                    <div>
+                      <div class="font-medium text-gray-800">for</div>
+                      <div class="text-sm text-gray-600">Arrays indexados</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center p-3 bg-white/60 rounded-lg">
+                    <div
+                      class="w-8 h-8 bg-accent-purple/20 rounded-lg flex items-center justify-center mr-3"
+                    >
+                      <span class="text-sm font-bold text-accent-purple"
+                        >3</span
+                      >
+                    </div>
+                    <div>
+                      <div class="font-medium text-gray-800">while</div>
+                      <div class="text-sm text-gray-600">
+                        Controle customizado
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div
+                class="code-highlight rounded-2xl p-6 text-white font-mono text-sm"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-gray-300">Foreach - Recomendado</span>
+                </div>
+                <pre
+                  class="text-sm leading-relaxed"
+                ><span class="text-orange-300">$alunos</span> = [
+    <span class="text-green-300">"Ana"</span> =&gt; <span class="text-blue-300">8.5</span>,
+    <span class="text-green-300">"Bruno"</span> =&gt; <span class="text-blue-300">7.2</span>,
+    <span class="text-green-300">"Carlos"</span> =&gt; <span class="text-blue-300">9.1</span>
+];
+
+<span class="text-gray-400">// Chave e valor</span>
+<span class="text-purple-300">foreach</span>(<span class="text-orange-300">$alunos</span> <span class="text-purple-300">as</span> <span class="text-orange-300">$nome</span> =&gt; <span class="text-orange-300">$nota</span>) {
+    <span class="text-purple-300">echo</span> <span class="text-green-300">"$nome: $nota\n"</span>;
+}
+
+<span class="text-gray-400">// Apenas valores</span>
+<span class="text-purple-300">foreach</span>(<span class="text-orange-300">$alunos</span> <span class="text-purple-300">as</span> <span class="text-orange-300">$nota</span>) {
+    <span class="text-purple-300">echo</span> <span class="text-green-300">"Nota: $nota\n"</span>;
+}</pre>
+              </div>
+              <div
+                class="mt-6 p-4 bg-green-50 border-l-4 border-green-400 rounded-r-xl"
+              >
+                <p class="text-green-800 text-sm">
+                  <span class="font-medium">💡 Dica:</span> foreach é a forma
+                  mais elegante e segura de percorrer arrays em PHP
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 8: Exercício Interativo -->
+      <div class="slide hidden" id="slide-7">
+        <div
+          class="bg-white/70 backdrop-blur-sm rounded-3xl p-10 shadow-xl border border-white/50"
+        >
+          <div class="flex items-center mb-8">
+            <div
+              class="w-12 h-12 bg-accent-green/20 rounded-xl flex items-center justify-center mr-4"
+            >
+              <span class="text-xl">💻</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800">Exercício Prático</h2>
+          </div>
+          <div
+            class="bg-gradient-to-br from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-2xl p-8 mb-8"
+          >
+            <div class="flex items-center mb-6">
+              <div
+                class="w-10 h-10 bg-yellow-400 rounded-xl flex items-center justify-center mr-4"
+              >
+                <span class="text-xl">🎯</span>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-800">
+                Sistema de Notas da Turma
+              </h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-4">📋 Requisitos:</h4>
+                <div class="space-y-3">
+                  <div class="flex items-start">
+                    <span
+                      class="w-6 h-6 bg-accent-blue/20 rounded-full flex items-center justify-center mr-3 mt-0.5"
+                    >
+                      <span class="text-xs font-bold text-accent-blue">1</span>
+                    </span>
+                    <span class="text-gray-700"
+                      >Criar array associativo com 5 alunos e suas notas</span
+                    >
+                  </div>
+                  <div class="flex items-start">
+                    <span
+                      class="w-6 h-6 bg-accent-green/20 rounded-full flex items-center justify-center mr-3 mt-0.5"
+                    >
+                      <span class="text-xs font-bold text-accent-green">2</span>
+                    </span>
+                    <span class="text-gray-700">Calcular a média da turma</span>
+                  </div>
+                  <div class="flex items-start">
+                    <span
+                      class="w-6 h-6 bg-accent-purple/20 rounded-full flex items-center justify-center mr-3 mt-0.5"
+                    >
+                      <span class="text-xs font-bold text-accent-purple"
+                        >3</span
+                      >
+                    </span>
+                    <span class="text-gray-700"
+                      >Encontrar maior e menor nota</span
+                    >
+                  </div>
+                  <div class="flex items-start">
+                    <span
+                      class="w-6 h-6 bg-accent-pink/20 rounded-full flex items-center justify-center mr-3 mt-0.5"
+                    >
+                      <span class="text-xs font-bold text-accent-pink">4</span>
+                    </span>
+                    <span class="text-gray-700"
+                      >Listar alunos aprovados (nota ≥ 7.0)</span
+                    >
+                  </div>
+                  <div class="flex items-start">
+                    <span
+                      class="w-6 h-6 bg-accent-orange/20 rounded-full flex items-center justify-center mr-3 mt-0.5"
+                    >
+                      <span class="text-xs font-bold text-accent-orange"
+                        >5</span
+                      >
+                    </span>
+                    <span class="text-gray-700"
+                      >Ordenar por nota (decrescente)</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-4">
+                  🚀 Estrutura Inicial:
+                </h4>
+                <div
+                  class="code-highlight rounded-xl p-4 text-white font-mono text-sm"
+                >
+                  <pre
+                    class="text-sm leading-relaxed"
+                  ><span class="text-orange-300">$turma</span> = [
+    <span class="text-green-300">"Ana Silva"</span> =&gt; <span class="text-blue-300">8.5</span>,
+    <span class="text-green-300">"Bruno Costa"</span> =&gt; <span class="text-blue-300">6.2</span>,
+    <span class="text-green-300">"Carlos Lima"</span> =&gt; <span class="text-blue-300">9.1</span>,
+    <span class="text-green-300">"Diana Santos"</span> =&gt; <span class="text-blue-300">7.8</span>,
+    <span class="text-green-300">"Eduardo Rocha"</span> =&gt; <span class="text-blue-300">5.9</span>
+];
+
+<span class="text-gray-400">// Seu código aqui...</span></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
+              <h4 class="font-semibold text-blue-800 mb-3">💡 Dicas</h4>
+              <ul class="text-sm text-blue-700 space-y-2">
+                <li>• Use array_sum() para somar</li>
+                <li>• Use max() e min() para extremos</li>
+                <li>• Use arsort() para ordenar</li>
+              </ul>
+            </div>
+            <div class="bg-green-50 border border-green-200 rounded-xl p-6">
+              <h4 class="font-semibold text-green-800 mb-3">
+                ✅ Funções Úteis
+              </h4>
+              <ul class="text-sm text-green-700 space-y-2">
+                <li>• count() - contar elementos</li>
+                <li>• foreach - percorrer array</li>
+                <li>• if - condições lógicas</li>
+              </ul>
+            </div>
+            <div class="bg-purple-50 border border-purple-200 rounded-xl p-6">
+              <h4 class="font-semibold text-purple-800 mb-3">🎯 Resultado</h4>
+              <ul class="text-sm text-purple-700 space-y-2">
+                <li>• Média: 7.5</li>
+                <li>• Maior: 9.1 (Carlos)</li>
+                <li>• Aprovados: 3 alunos</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 9: Quiz -->
+      <div class="slide hidden" id="slide-8">
+        <div
+          class="bg-white/70 backdrop-blur-sm rounded-3xl p-10 shadow-xl border border-white/50"
+        >
+          <div class="flex items-center mb-8">
+            <div
+              class="w-12 h-12 bg-accent-purple/20 rounded-xl flex items-center justify-center mr-4"
+            >
+              <span class="text-xl">🧠</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800">
+              Quiz - Arrays em PHP
+            </h2>
+          </div>
+          <!-- Quiz Container -->
+          <div id="quizContainer">
+            <!-- Quiz Header -->
+            <div
+              class="bg-gradient-to-r from-pastel-purple/50 to-pastel-blue/50 rounded-2xl p-6 mb-8"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-xl font-semibold text-gray-800">
+                    Teste seus conhecimentos!
+                  </h3>
+                  <p class="text-gray-600 mt-1">
+                    10 questões sobre os conceitos aprendidos
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div
+                    class="text-2xl font-bold text-accent-purple"
+                    id="quizScore"
+                  >
+                    0/10
+                  </div>
+                  <div class="text-sm text-gray-600">Pontuação</div>
+                </div>
+              </div>
+              <!-- Progress Bar -->
+              <div class="mt-4 bg-white/50 rounded-full h-2">
+                <div
+                  id="quizProgress"
+                  class="bg-gradient-to-r from-accent-purple to-accent-blue h-2 rounded-full transition-all duration-300"
+                  style="width: 10%"
+                ></div>
+              </div>
+            </div>
+            <!-- Question Container -->
+            <div id="questionContainer" class="mb-8">
+              <!-- Questions will be inserted here by JavaScript -->
+            </div>
+            <!-- Quiz Navigation -->
+            <div class="flex items-center justify-between">
+              <button
+                id="quizPrevBtn"
+                onclick="previousQuestion()"
+                class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                ← Anterior
+              </button>
+              <div class="flex items-center space-x-4">
+                <span id="questionCounter" class="text-gray-600 font-medium"
+                  >Questão 1 de 10</span
+                >
+              </div>
+              <button
+                id="quizNextBtn"
+                onclick="nextQuestion()"
+                class="px-6 py-3 bg-accent-blue hover:bg-accent-blue/90 text-white rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Próxima →
+              </button>
+            </div>
+          </div>
+          <!-- Quiz Results -->
+          <div id="quizResults" class="hidden">
+            <div class="text-center mb-8">
+              <div
+                id="resultIcon"
+                class="w-20 h-20 rounded-2xl mx-auto mb-6 flex items-center justify-center"
+              >
+                <span class="text-4xl" id="resultEmoji">🎉</span>
+              </div>
+              <h3
+                id="resultTitle"
+                class="text-3xl font-bold text-gray-800 mb-4"
+              >
+                Parabéns!
+              </h3>
+              <p id="resultMessage" class="text-xl text-gray-600 mb-6">
+                Você completou o quiz!
+              </p>
+              <div
+                id="finalScore"
+                class="text-4xl font-bold bg-gradient-to-r from-accent-green to-accent-blue bg-clip-text text-transparent mb-8"
+              >
+                8/10
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div class="bg-pastel-green/30 p-6 rounded-2xl">
+                <h4 class="font-semibold text-gray-800 mb-4 flex items-center">
+                  <span
+                    class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3"
+                  >
+                    <span class="text-green-600">✅</span>
+                  </span>
+                  Acertos
+                </h4>
+                <div
+                  id="correctAnswers"
+                  class="text-2xl font-bold text-green-600"
+                >
+                  8
+                </div>
+              </div>
+              <div class="bg-pastel-pink/30 p-6 rounded-2xl">
+                <h4 class="font-semibold text-gray-800 mb-4 flex items-center">
+                  <span
+                    class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center mr-3"
+                  >
+                    <span class="text-red-600">❌</span>
+                  </span>
+                  Erros
+                </h4>
+                <div id="wrongAnswers" class="text-2xl font-bold text-red-600">
+                  2
+                </div>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button
+                onclick="restartQuiz()"
+                class="px-8 py-3 bg-accent-blue hover:bg-accent-blue/90 text-white rounded-xl transition-all duration-300 mr-4"
+              >
+                🔄 Refazer Quiz
+              </button>
+              <button
+                onclick="changeSlide(1)"
+                class="px-8 py-3 bg-accent-green hover:bg-accent-green/90 text-white rounded-xl transition-all duration-300"
+              >
+                ✅ Continuar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Navigation -->
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50">
+      <div
+        class="bg-white/90 backdrop-blur-sm rounded-full px-6 py-3 shadow-xl border border-white/50 flex items-center space-x-4"
+      >
+        <button
+          id="prevBtn"
+          onclick="changeSlide(-1)"
+          class="flex items-center space-x-2 px-4 py-2 bg-accent-blue/10 hover:bg-accent-blue/20 text-accent-blue rounded-full transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span>←</span> <span class="hidden sm:inline">Anterior</span>
+        </button>
+        <div
+          class="flex items-center space-x-2 px-4 py-2 bg-gray-100 rounded-full"
+        >
+          <span id="currentSlide" class="font-semibold text-gray-800">1</span>
+          <span class="text-gray-500">/</span>
+          <span id="totalSlides" class="text-gray-600">9</span>
+        </div>
+        <button
+          id="nextBtn"
+          onclick="changeSlide(1)"
+          class="flex items-center space-x-2 px-4 py-2 bg-accent-blue hover:bg-accent-blue/90 text-white rounded-full transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span class="hidden sm:inline">Próximo</span> <span>→</span>
+        </button>
+      </div>
+    </nav>
+    <script src="script.js"></script>
+  </body>
+</html>
